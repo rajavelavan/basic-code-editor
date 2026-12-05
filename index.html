@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Code Editor</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/lint/lint.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <span class="app-title">Online Code Editor</span>
+      </div>
+
+      <nav class="header-menu" aria-label="Editor Panels">
+        <button type="button" class="menu-btn active" data-panel="html">HTML</button>
+        <button type="button" class="menu-btn" data-panel="css">CSS</button>
+        <button type="button" class="menu-btn" data-panel="js">JavaScript</button>
+        <button type="button" class="menu-btn" data-panel="console">Console</button>
+        <button type="button" class="menu-btn active" data-panel="output">Output</button>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" id="run-btn" class="run-btn">Run</button>
+      </div>
+    </header>
+
+    <!-- Main Panels Workspace -->
+    <main class="workspace" id="workspace">
+      <!-- HTML Panel -->
+      <section class="panel active" id="panel-html" data-panel="html">
+        <div class="panel-header">
+          <span class="panel-title">HTML</span>
+        </div>
+        <textarea
+          id="html-code"
+          class="code-editor"
+          spellcheck="false"
+          placeholder="Write your HTML here..."
+        >&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;My Web Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, World!&lt;/h1&gt;
+  &lt;p&gt;Edit the HTML, CSS, and JavaScript, then click Run.&lt;/p&gt;
+  &lt;button id="demo-btn"&gt;Click Me&lt;/button&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+      </section>
+
+      <!-- CSS Panel -->
+      <section class="panel" id="panel-css" data-panel="css">
+        <div class="panel-header">
+          <span class="panel-title">CSS</span>
+        </div>
+        <textarea
+          id="css-code"
+          class="code-editor"
+          spellcheck="false"
+          placeholder="Write your CSS here..."
+        >* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  padding: 20px;
+  color: #1e293b;
+}
+
+h1 {
+  color: #2563eb;
+  margin-bottom: 10px;
+}
+
+p {
+  margin-bottom: 14px;
+}
+
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #ffffff;
+  cursor: pointer;
+}</textarea>
+      </section>
+
+      <!-- JavaScript Panel -->
+      <section class="panel" id="panel-js" data-panel="js">
+        <div class="panel-header">
+          <span class="panel-title">JavaScript</span>
+        </div>
+        <textarea
+          id="js-code"
+          class="code-editor"
+          spellcheck="false"
+          placeholder="Write your JavaScript here..."
+        >function handleButtonClick() {
+  console.log("Button clicked at " + new Date().toLocaleTimeString());
+}
+
+function init() {
+  console.log("App initialized!");
+  const demoBtn = document.getElementById("demo-btn");
+  if (demoBtn) {
+    demoBtn.addEventListener("click", handleButtonClick);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", init);</textarea>
+      </section>
+
+      <!-- Console Panel -->
+      <section class="panel" id="panel-console" data-panel="console">
+        <div class="panel-header">
+          <span class="panel-title">Console</span>
+          <button type="button" id="clear-console-btn" class="panel-action-btn">Clear</button>
+        </div>
+        <div id="console-output" class="console-output" aria-live="polite"></div>
+      </section>
+
+      <!-- Output Panel -->
+      <section class="panel active" id="panel-output" data-panel="output">
+        <div class="panel-header">
+          <span class="panel-title">Output</span>
+        </div>
+        <iframe
+          id="output-frame"
+          class="output-frame"
+          title="Code Output"
+          sandbox="allow-scripts allow-modals"
+        ></iframe>
+      </section>
+    </main>
+  </div>
+
+  <!-- CodeMirror Core & Modes -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+
+  <!-- CodeMirror Smart Typing Addons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closetag.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+
+  <!-- Linters & CodeMirror Lint Addons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/htmlhint/0.10.2/htmlhint.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/csslint/1.0.5/csslint.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jshint/2.13.6/jshint.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/lint/lint.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/lint/html-lint.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/lint/css-lint.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/lint/javascript-lint.min.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
